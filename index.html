@@ -4,45 +4,62 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
     <title>Guardian — worm outbreak</title>
-    <meta name="claude:search" content="A browser strategy game prototype on a realistic 3D Earth. A hostile AI worm spreads between twenty cities along glowing network links; the player sends one defender agent to clean infected cities and quarantines links to stop the spread. Dark space scene with a day and night globe. Real-time co-op defence, tower-defence and outbreak style." />
+    <meta name="claude:search" content="A browser strategy game prototype. The player builds and upgrades a 3D data center, trains a team of defender AI agents, and sends them on missions to a realistic 3D Earth where a hostile AI worm spreads between twenty cities along glowing network links. Dark space scene with a day and night globe. Base-building with timers and resources plus real-time outbreak defence." />
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
     <canvas id="scene"></canvas>
     <div id="labels"></div>
 
-    <header id="hud">
-      <div class="block">
-        <div class="caption">Cities infected</div>
-        <div class="meter"><div id="meter-fill"></div></div>
-        <div class="value"><span id="infected">0</span> of <span id="lose-at">10</span> to lose</div>
-      </div>
-      <div class="block right">
-        <div class="caption">Time</div>
-        <div class="value" id="time">0:00</div>
-      </div>
-    </header>
+    <!-- data center -->
+    <section id="base-ui">
+      <header class="topbar">
+        <div class="block">
+          <div class="caption">Compute</div>
+          <div class="value"><span id="compute">0</span> <small>/ <span id="compute-cap">0</span> · +<span id="compute-rate">0</span>/min</small></div>
+        </div>
+        <div class="block">
+          <div class="caption">Data</div>
+          <div class="value" id="data">0</div>
+        </div>
+      </header>
+      <div id="base-hint">Tap a building to upgrade it</div>
+      <nav class="dock">
+        <button data-action="open-agents">Agents <small id="team-count"></small></button>
+        <button data-action="open-missions" class="primary">Missions</button>
+      </nav>
+      <aside id="sheet" class="hidden"></aside>
+    </section>
 
-    <footer id="bar">
-      <div class="block">
-        <div class="caption">Quarantines</div>
-        <div id="charges"></div>
-      </div>
+    <!-- mission -->
+    <section id="mission-ui" class="hidden">
+      <header class="topbar">
+        <div class="block">
+          <div class="caption">Cities infected · threat <span id="threat"></span></div>
+          <div class="meter"><div id="meter-fill"></div></div>
+          <div class="value"><span id="infected">0</span> of <span id="lose-at">10</span> to lose</div>
+        </div>
+        <div class="block right">
+          <div class="caption">Time</div>
+          <div class="value" id="time">0:00</div>
+          <button id="retreat" data-action="retreat">Retreat</button>
+        </div>
+      </header>
       <div id="status"></div>
-    </footer>
+      <footer class="dock mission">
+        <div class="block">
+          <div class="caption">Quarantines</div>
+          <div id="charges"></div>
+        </div>
+        <div id="chips"></div>
+      </footer>
+    </section>
 
-    <div id="overlay">
+    <div id="overlay" class="hidden">
       <div class="card">
-        <h1 id="overlay-title">Worm outbreak</h1>
-        <p id="overlay-text">
-          A hostile AI worm is spreading between cities along network links. Wipe it out before it holds half the planet.
-        </p>
-        <ul id="overlay-help">
-          <li><b>Tap a city</b> to send your agent. It cleans an infected city on arrival.</li>
-          <li><b>Tap a diamond</b> on a link to quarantine it and stop the worm crossing.</li>
-          <li><b>Drag</b> to rotate the globe, scroll or pinch to zoom.</li>
-        </ul>
-        <button id="start">Start</button>
+        <h1 id="overlay-title"></h1>
+        <div id="overlay-body"></div>
+        <button id="overlay-button"></button>
       </div>
     </div>
 

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Guardian — worm outbreak</title>
+    <meta name="claude:search" content="A browser strategy game prototype on a realistic 3D Earth. A hostile AI worm spreads between twenty cities along glowing network links; the player sends one defender agent to clean infected cities and quarantines links to stop the spread. Dark space scene with a day and night globe. Real-time co-op defence, tower-defence and outbreak style." />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="labels"></div>
+
+    <header id="hud">
+      <div class="block">
+        <div class="caption">Cities infected</div>
+        <div class="meter"><div id="meter-fill"></div></div>
+        <div class="value"><span id="infected">0</span> of <span id="lose-at">10</span> to lose</div>
+      </div>
+      <div class="block right">
+        <div class="caption">Time</div>
+        <div class="value" id="time">0:00</div>
+      </div>
+    </header>
+
+    <footer id="bar">
+      <div class="block">
+        <div class="caption">Quarantines</div>
+        <div id="charges"></div>
+      </div>
+      <div id="status"></div>
+    </footer>
+
+    <div id="overlay">
+      <div class="card">
+        <h1 id="overlay-title">Worm outbreak</h1>
+        <p id="overlay-text">
+          A hostile AI worm is spreading between cities along network links. Wipe it out before it holds half the planet.
+        </p>
+        <ul id="overlay-help">
+          <li><b>Tap a city</b> to send your agent. It cleans an infected city on arrival.</li>
+          <li><b>Tap a diamond</b> on a link to quarantine it and stop the worm crossing.</li>
+          <li><b>Drag</b> to rotate the globe, scroll or pinch to zoom.</li>
+        </ul>
+        <button id="start">Start</button>
+      </div>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
